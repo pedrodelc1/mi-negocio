@@ -16,27 +16,27 @@
  */
 
 :root {
-  --color-paper:        oklch(8% 0.01 0);
-  --color-paper-2:      oklch(18% 0.01 0);
-  --color-paper-3:      oklch(24% 0.01 0);
-  --color-paper-4:      oklch(30% 0.01 0);
-  --color-ink:          oklch(98% 0 0);
-  --color-ink-2:        oklch(88% 0.008 0);
-  --color-ink-3:        oklch(68% 0.008 0);
-  --color-accent:       oklch(62% 0.26 25);
-  --color-accent-dim:   oklch(52% 0.22 25);
-  --color-accent-bg:    oklch(22% 0.08 25);
-  --color-success:      oklch(68% 0.18 145);
-  --color-success-bg:   oklch(20% 0.07 145);
-  --color-transfer:     oklch(70% 0.17 250);
-  --color-transfer-bg:  oklch(20% 0.07 250);
-  --color-border:       oklch(32% 0.01 0);
-  --color-focus:        oklch(70% 0.22 250);
-  --color-white:        oklch(98% 0 0);
-  --color-overlay:      oklch(0% 0 0 / 0.80);
+  --color-paper:        oklch(17% 0.004 0);
+  --color-paper-2:      oklch(22% 0.004 0);
+  --color-paper-3:      oklch(27% 0.004 0);
+  --color-paper-4:      oklch(32% 0.004 0);
+  --color-ink:          oklch(96% 0.004 0);
+  --color-ink-2:        oklch(80% 0.006 0);
+  --color-ink-3:        oklch(60% 0.006 0);
+  --color-accent:       oklch(52% 0.17 22);
+  --color-accent-dim:   oklch(44% 0.14 22);
+  --color-accent-bg:    oklch(24% 0.06 22);
+  --color-success:      oklch(62% 0.16 145);
+  --color-success-bg:   oklch(22% 0.06 145);
+  --color-transfer:     oklch(65% 0.14 250);
+  --color-transfer-bg:  oklch(22% 0.06 250);
+  --color-border:       oklch(30% 0.004 0);
+  --color-focus:        oklch(65% 0.18 250);
+  --color-white:        oklch(96% 0.004 0);
+  --color-overlay:      oklch(0% 0 0 / 0.75);
 
   --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'SF Mono', 'Fira Mono', 'Consolas', monospace;
+  --font-num:  -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 
   --text-xs:   0.8125rem;
   --text-sm:   0.9375rem;
@@ -53,9 +53,9 @@
   --space-6: 1.5rem;
   --space-8: 2rem;
 
-  --radius-sm:   0.375rem;
-  --radius-md:   0.625rem;
-  --radius-lg:   1rem;
+  --radius-sm:   0.5rem;
+  --radius-md:   0.875rem;
+  --radius-lg:   1.25rem;
   --radius-full: 9999px;
 
   --ease-out:    cubic-bezier(0, 0, 0.2, 1);
@@ -275,7 +275,8 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
 .card-amount {
   font-size: var(--text-lg);
   font-weight: 700;
-  font-family: var(--font-mono);
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
   flex-shrink: 0;
   white-space: nowrap;
 }
@@ -369,7 +370,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
 }
 .form-group { display: flex; flex-direction: column; gap: var(--space-2); }
 .form-group label { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.form-row { display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
 
 /* ── Toggle ─────────────────────────────────── */
 .toggle-row {
@@ -416,7 +417,8 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
 /* ── Items list (pedido form) ───────────────── */
 .items-list { display: flex; flex-direction: column; gap: var(--space-2); }
 .item-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 52px auto auto;
   align-items: center;
   gap: var(--space-2);
   background: var(--color-paper-3);
@@ -424,9 +426,30 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
   border-radius: var(--radius-sm);
   padding: var(--space-2);
 }
-.item-row select { flex: 1; min-height: 40px; font-size: var(--text-sm); padding: var(--space-2) 28px var(--space-2) var(--space-3); }
-.item-row .item-qty { width: 60px; min-height: 40px; text-align: center; flex-shrink: 0; font-size: var(--text-sm); padding: var(--space-2); }
-.item-row .item-subtotal { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-ink-2); white-space: nowrap; flex-shrink: 0; min-width: 72px; text-align: right; }
+.item-row select { min-height: 40px; font-size: var(--text-sm); padding: var(--space-2) 28px var(--space-2) var(--space-3); }
+.item-row .item-qty { width: 52px; min-height: 40px; text-align: center; font-size: var(--text-sm); padding: var(--space-2); }
+.item-row .item-subtotal { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: var(--text-xs); color: var(--color-ink-2); white-space: nowrap; text-align: right; }
+.new-prod-inline {
+  display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap;
+  background: var(--color-accent-bg); border: 1px solid var(--color-accent-dim);
+  border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3);
+}
+.new-prod-inline input { min-height: 40px; font-size: var(--text-sm); padding: var(--space-2) var(--space-3); }
+.new-prod-inline .np-nombre { flex: 1; min-width: 120px; }
+.new-prod-inline .np-precio { width: 100px; }
+.new-prod-inline .np-actions { display: flex; gap: var(--space-2); flex-shrink: 0; }
+.new-prod-inline .btn { min-height: 40px; padding: var(--space-1) var(--space-3); font-size: var(--text-sm); }
+
+/* ── Sync status ────────────────────────────── */
+.sync-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  background: var(--color-ink-3);
+  transition: background var(--dur-base);
+}
+.sync-dot.ok   { background: var(--color-success); }
+.sync-dot.busy { background: var(--color-transfer); animation: pulse-sync 0.8s infinite alternate; }
+.sync-dot.err  { background: var(--color-accent); }
+@keyframes pulse-sync { from { opacity:1 } to { opacity:0.3 } }
 
 /* ── Medio de pago pill ─────────────────────── */
 .medio-pill {
@@ -445,7 +468,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
 /* ── Stats ──────────────────────────────────── */
 .stat-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: var(--space-3);
   padding: var(--space-4);
 }
@@ -466,7 +489,8 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
 .stat-value {
   font-size: var(--text-2xl);
   font-weight: 800;
-  font-family: var(--font-mono);
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
   margin-top: var(--space-2);
   overflow-wrap: anywhere;
   min-width: 0;
@@ -585,7 +609,8 @@ canvas { display: block; width: 100%; }
 .saldo-amount {
   font-size: var(--text-2xl);
   font-weight: 800;
-  font-family: var(--font-mono);
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
@@ -613,7 +638,8 @@ canvas { display: block; width: 100%; }
 
 /* ── Responsive ─────────────────────────────── */
 @media (min-width: 480px) {
-  .stat-grid { padding: var(--space-4); }
+  .form-row { grid-template-columns: 1fr 1fr; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -633,6 +659,10 @@ canvas { display: block; width: 100%; }
     <div id="clientes-main">
       <div class="page-header">
         <h1>Clientes</h1>
+        <div id="sync-dot" class="sync-dot" title="Estado de sincronización" style="margin-right:auto;margin-left:var(--space-2)"></div>
+        <button class="btn-icon" id="btn-sync-settings" aria-label="Sincronización" title="Sincronización en la nube">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 0 0 2 12h2a8 8 0 0 1 13.66-5.66"/><path d="M21.07 10l1-2-2-1"/><path d="M4.93 19.07A10 10 0 0 0 22 12h-2a8 8 0 0 1-13.66 5.66"/><path d="M2.93 14l-1 2 2 1"/></svg>
+        </button>
         <button class="btn-icon" id="btn-new-cliente" aria-label="Agregar cliente">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </button>
@@ -770,7 +800,10 @@ const DB = {
   get gastos()    { return JSON.parse(localStorage.getItem('nb_gastos')    || '[]'); },
   get cats()      { return JSON.parse(localStorage.getItem('nb_cats')      || '["Mercadería","Transporte","Servicios","Otros"]'); },
 
-  save(key, data) { localStorage.setItem('nb_' + key, JSON.stringify(data)); },
+  save(key, data) {
+    localStorage.setItem('nb_' + key, JSON.stringify(data));
+    if (typeof Sync !== 'undefined') Sync.schedulePush();
+  },
 
   init() {
     if (localStorage.getItem('nb_init')) return;
@@ -814,6 +847,156 @@ const DB = {
 };
 
 // ═══════════════════════════════════════════════════════
+// CLOUD SYNC  (JSONbin.io)
+// ═══════════════════════════════════════════════════════
+
+const Sync = {
+  get key()  { return localStorage.getItem('nb_sync_key')  || ''; },
+  get bin()  { return localStorage.getItem('nb_sync_bin')  || ''; },
+  get last() { return localStorage.getItem('nb_sync_last') || ''; },
+
+  _pushTimer: null,
+  _busy: false,
+
+  schedulePush() {
+    if (!this.key) return;
+    clearTimeout(this._pushTimer);
+    this._pushTimer = setTimeout(() => this.push(), 1500);
+  },
+
+  async push() {
+    if (!this.key || this._busy) return;
+    this._busy = true;
+    setSyncDot('busy');
+    const data = {
+      clientes: DB.clientes, productos: DB.productos,
+      pedidos: DB.pedidos, gastos: DB.gastos, cats: DB.cats,
+      _ts: Date.now()
+    };
+    try {
+      if (!this.bin) {
+        const r = await fetch('https://api.jsonbin.io/v3/b', {
+          method: 'POST',
+          headers: { 'X-Master-Key': this.key, 'Content-Type': 'application/json', 'X-Bin-Name': 'mi-negocio', 'X-Bin-Private': 'false' },
+          body: JSON.stringify(data)
+        });
+        const j = await r.json();
+        if (j.metadata?.id) localStorage.setItem('nb_sync_bin', j.metadata.id);
+        else throw new Error(j.message || 'No bin ID');
+      } else {
+        const r = await fetch(`https://api.jsonbin.io/v3/b/${this.bin}`, {
+          method: 'PUT',
+          headers: { 'X-Master-Key': this.key, 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (!r.ok) throw new Error(await r.text());
+      }
+      localStorage.setItem('nb_sync_last', new Date().toISOString());
+      setSyncDot('ok');
+    } catch(e) {
+      setSyncDot('err');
+      console.warn('Sync push error:', e.message);
+    } finally {
+      this._busy = false;
+    }
+  },
+
+  async pull() {
+    if (!this.key || !this.bin) return false;
+    setSyncDot('busy');
+    try {
+      const r = await fetch(`https://api.jsonbin.io/v3/b/${this.bin}/latest`, {
+        headers: { 'X-Master-Key': this.key }
+      });
+      if (!r.ok) throw new Error(await r.text());
+      const j = await r.json();
+      const d = j.record;
+      if (!d) throw new Error('Empty record');
+      if (d.clientes)  localStorage.setItem('nb_clientes',  JSON.stringify(d.clientes));
+      if (d.productos) localStorage.setItem('nb_productos', JSON.stringify(d.productos));
+      if (d.pedidos)   localStorage.setItem('nb_pedidos',   JSON.stringify(d.pedidos));
+      if (d.gastos)    localStorage.setItem('nb_gastos',    JSON.stringify(d.gastos));
+      if (d.cats)      localStorage.setItem('nb_cats',      JSON.stringify(d.cats));
+      localStorage.setItem('nb_sync_last', new Date().toISOString());
+      setSyncDot('ok');
+      return true;
+    } catch(e) {
+      setSyncDot('err');
+      console.warn('Sync pull error:', e.message);
+      return false;
+    }
+  }
+};
+
+function setSyncDot(state) {
+  const el = document.getElementById('sync-dot');
+  if (!el) return;
+  el.className = 'sync-dot' + (state ? ' ' + state : '');
+  el.title = state === 'ok'   ? 'Sincronizado' :
+             state === 'busy' ? 'Sincronizando...' :
+             state === 'err'  ? 'Error de sincronización' : 'Sin sincronización';
+}
+
+function openSyncSettings() {
+  const lastStr = Sync.last ? new Date(Sync.last).toLocaleString('es-AR') : 'Nunca';
+  openModal('Sincronización en la nube', `
+    <div class="modal-body">
+      <p style="font-size:var(--text-sm);color:var(--color-ink-2)">
+        Usá <strong>JSONbin.io</strong> para tener los mismos datos en todos tus dispositivos.<br>
+        Creá una cuenta gratis en <em>jsonbin.io</em>, copiá tu <em>Master Key</em> y pegala acá.
+      </p>
+      <div class="form-group">
+        <label for="sync-key-inp">Master Key de JSONbin</label>
+        <input type="password" id="sync-key-inp" placeholder="$2a$10$..." value="${esc(Sync.key)}" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label for="sync-bin-inp">Código de datos (Bin ID)</label>
+        <div style="display:flex;gap:var(--space-2)">
+          <input type="text" id="sync-bin-inp" placeholder="Se genera automáticamente" value="${esc(Sync.bin)}" style="flex:1">
+          <button class="btn btn-secondary" id="sync-copy-bin" style="min-height:48px;flex-shrink:0" ${!Sync.bin?'disabled':''}>Copiar</button>
+        </div>
+        <p style="font-size:var(--text-xs);color:var(--color-ink-3);margin-top:var(--space-1)">En otro dispositivo: ingresá la misma Key + este Bin ID</p>
+      </div>
+      <p style="font-size:var(--text-xs);color:var(--color-ink-3)">Última sync: ${esc(lastStr)}</p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-full" id="sync-save-btn">Guardar y sincronizar ahora</button>
+      ${Sync.key ? `<button class="btn btn-danger btn-full" id="sync-disconnect-btn">Desconectar</button>` : ''}
+    </div>
+  `);
+
+  document.getElementById('sync-copy-bin')?.addEventListener('click', () => {
+    navigator.clipboard.writeText(Sync.bin).then(() => toast('Código copiado'));
+  });
+
+  document.getElementById('sync-save-btn').addEventListener('click', async () => {
+    const key = document.getElementById('sync-key-inp').value.trim();
+    const bin = document.getElementById('sync-bin-inp').value.trim();
+    if (!key) { toast('Ingresá la Master Key', 'error'); return; }
+    localStorage.setItem('nb_sync_key', key);
+    if (bin) localStorage.setItem('nb_sync_bin', bin);
+    closeModal();
+    if (bin) {
+      const pulled = await Sync.pull();
+      if (pulled) { toast('Datos sincronizados'); renderAll(); }
+      else toast('Error al sincronizar', 'error');
+    } else {
+      await Sync.push();
+      toast('Configuración guardada');
+    }
+  });
+
+  document.getElementById('sync-disconnect-btn')?.addEventListener('click', () => {
+    localStorage.removeItem('nb_sync_key');
+    localStorage.removeItem('nb_sync_bin');
+    localStorage.removeItem('nb_sync_last');
+    setSyncDot('');
+    closeModal();
+    toast('Sincronización desconectada');
+  });
+}
+
+// ═══════════════════════════════════════════════════════
 // UTILS
 // ═══════════════════════════════════════════════════════
 
@@ -842,7 +1025,13 @@ function getRange(period) {
 function inRange(d, a, b) { return d >= a && d <= b; }
 
 function saldoCliente(id) {
-  return DB.pedidos.filter(p => p.clienteId === id && !p.cobrado).reduce((s,p) => s + (p.totalFinal ?? p.totalCalculado), 0);
+  return DB.pedidos
+    .filter(p => p.clienteId === id && !p.cobrado)
+    .reduce((s,p) => s + (p.totalFinal ?? p.totalCalculado) - (p.montoAbonado || 0), 0);
+}
+
+function saldoPedido(p) {
+  return (p.totalFinal ?? p.totalCalculado) - (p.montoAbonado || 0);
 }
 
 const MEDIOS = { efectivo: 'Efectivo', transferencia: 'Transf.', fiado: 'Fiado' };
@@ -1104,12 +1293,7 @@ function openFormCliente(existing = null) {
 }
 
 function sendWA(c, pedidos, saldo) {
-  let msg = `Hola ${c.nombre}! 👋\n\nResumen de tu cuenta:\n`;
-  pedidos.slice(0, 5).forEach(p => {
-    msg += `• ${$d(p.fecha)}: ${$c(p.totalFinal)} (${MEDIOS[p.medioPago]}) ${p.cobrado?'✅':'⏳'}\n`;
-  });
-  msg += `\n*Saldo pendiente: ${$c(saldo)}*`;
-  if (saldo > 0) msg += '\n\nCualquier consulta avisame! 🙌';
+  const msg = `${c.nombre}, ${$c(saldo)}`;
   const num = (c.contacto || '').replace(/\D/g, '');
   window.open(`https://wa.me/${num?'54'+num:''}?text=${encodeURIComponent(msg)}`, '_blank');
 }
@@ -1119,6 +1303,7 @@ document.getElementById('search-clientes').addEventListener('input', e => {
   renderClientes();
 });
 document.getElementById('btn-new-cliente').onclick = () => openFormCliente();
+document.getElementById('btn-sync-settings').onclick = () => openSyncSettings();
 
 // ═══════════════════════════════════════════════════════
 // RENDER — PEDIDOS
@@ -1149,40 +1334,97 @@ function renderPedidos() {
   }
 
   el.innerHTML = filtered.map(p => {
-    const c = clientes.find(x => x.id === p.clienteId);
+    const c     = clientes.find(x => x.id === p.clienteId);
+    const total = p.totalFinal ?? p.totalCalculado;
+    const abonado = p.montoAbonado || 0;
+    const resta = total - abonado;
+
+    let estadoBadge, estadoMonto;
+    if (p.cobrado) {
+      estadoBadge = `<span class="badge badge-ok">Cobrado</span>`;
+      estadoMonto = `<span class="card-amount amount-paid">${$c(total)}</span>`;
+    } else if (abonado > 0) {
+      estadoBadge = `<span class="badge badge-warn">Parcial</span>`;
+      estadoMonto = `<span class="card-amount amount-debt">${$c(resta)}</span>`;
+    } else {
+      estadoBadge = `<span class="badge badge-warn">Pendiente</span>`;
+      estadoMonto = `<span class="card-amount amount-debt">${$c(total)}</span>`;
+    }
+
+    const pagoInfo = (!p.cobrado && abonado > 0)
+      ? `<div class="card-sub" style="color:var(--color-success)">Abonado ${$c(abonado)} de ${$c(total)}</div>`
+      : '';
+
     return `<div class="card">
       <div class="card-row">
         <span class="card-name" style="font-size:var(--text-base)">${esc(c?.nombre || '—')}</span>
-        <span class="card-amount ${p.cobrado?'amount-paid':'amount-debt'}">${$c(p.totalFinal)}</span>
+        ${estadoMonto}
       </div>
       <div class="card-row">
         <span class="card-sub">${$d(p.fecha)}</span>
         ${medioPill(p.medioPago)}
-        <span class="badge ${p.cobrado?'badge-ok':'badge-warn'}">${p.cobrado?'Cobrado':'Pendiente'}</span>
+        ${estadoBadge}
       </div>
-      <div class="card-sub" style="margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.items.map(i=>`${esc(i.nombre)} x${i.cantidad}`).join(' · ')}</div>
-      <div style="display:flex;align-items:center;gap:var(--space-2);margin-top:var(--space-2)">
-        <div class="toggle-row" style="flex:1">
-          <label style="cursor:pointer;font-size:var(--text-sm);color:var(--color-ink-2)" for="tog-${p.id}">${p.cobrado?'Marcar pendiente':'Marcar cobrado'}</label>
-          <div class="toggle">
-            <input type="checkbox" id="tog-${p.id}" ${p.cobrado?'checked':''} data-pid="${p.id}" class="tog-cobrado">
-            <span class="toggle-track"></span>
-          </div>
-        </div>
+      <div class="card-sub" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.items.map(i=>`${esc(i.nombre)} x${i.cantidad}`).join(' · ')}</div>
+      ${pagoInfo}
+      <div style="display:flex;gap:var(--space-2);margin-top:var(--space-2);flex-wrap:wrap">
+        ${!p.cobrado ? `<button class="btn btn-secondary" style="flex:1;min-height:40px;font-size:var(--text-sm)" data-pago-pid="${p.id}" data-resta="${resta}">+ Pago parcial</button>` : ''}
+        <button class="btn ${p.cobrado?'btn-secondary':'btn-primary'}" style="flex:1;min-height:40px;font-size:var(--text-sm)" data-toggle-pid="${p.id}">${p.cobrado?'Reabrir':'Cobrar total'}</button>
         <button class="btn-icon danger" data-del-pid="${p.id}" aria-label="Eliminar pedido">${svgDel()}</button>
       </div>
     </div>`;
   }).join('');
 
-  el.querySelectorAll('.tog-cobrado').forEach(tog => {
-    tog.addEventListener('change', () => {
+  el.querySelectorAll('[data-pago-pid]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pid   = btn.dataset.pagoPid;
+      const resta = parseFloat(btn.dataset.resta);
+      openModal('Registrar pago parcial', `
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="mp-monto">Monto a abonar ($)</label>
+            <input id="mp-monto" type="number" placeholder="0" min="1" max="${resta}" step="0.01">
+          </div>
+          <p style="font-size:var(--text-sm);color:var(--color-ink-3);margin-top:var(--space-2)">Saldo restante: ${$c(resta)}</p>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-primary btn-full" id="mp-save">Registrar pago</button>
+          <button class="btn btn-secondary btn-full" id="mp-cancel">Cancelar</button>
+        </div>
+      `);
+      document.getElementById('mp-cancel').onclick = closeModal;
+      document.getElementById('mp-save').onclick = () => {
+        const monto = parseFloat(document.getElementById('mp-monto').value);
+        if (isNaN(monto) || monto <= 0) { toast('Ingresá un monto válido', 'error'); return; }
+        const arr = DB.pedidos;
+        const i   = arr.findIndex(x => x.id === pid);
+        if (i < 0) return;
+        const nuevoAbonado = (arr[i].montoAbonado || 0) + monto;
+        const total = arr[i].totalFinal ?? arr[i].totalCalculado;
+        if (nuevoAbonado >= total) { arr[i].cobrado = true; arr[i].montoAbonado = total; }
+        else { arr[i].montoAbonado = nuevoAbonado; }
+        DB.save('pedidos', arr);
+        closeModal();
+        renderPedidos();
+        toast('Pago registrado');
+      };
+    });
+  });
+
+  el.querySelectorAll('[data-toggle-pid]').forEach(btn => {
+    btn.addEventListener('click', () => {
       const arr = DB.pedidos;
-      const i = arr.findIndex(x => x.id === tog.dataset.pid);
+      const i   = arr.findIndex(x => x.id === btn.dataset.togglePid);
       if (i < 0) return;
-      arr[i].cobrado = tog.checked;
+      if (arr[i].cobrado) {
+        arr[i].cobrado = false; arr[i].montoAbonado = 0;
+        toast('Pedido reabierto');
+      } else {
+        arr[i].cobrado = true; arr[i].montoAbonado = arr[i].totalFinal ?? arr[i].totalCalculado;
+        toast('Cobrado completo');
+      }
       DB.save('pedidos', arr);
       renderPedidos();
-      toast(tog.checked ? 'Marcado como cobrado' : 'Marcado como pendiente');
     });
   });
 
@@ -1206,7 +1448,7 @@ function openPedidoForm(preClienteId = null) {
 
 function buildPedidoForm(preClienteId, container) {
   const clientes = DB.clientes;
-  const productos = DB.productos;
+  let productos = DB.productos;
 
   if (!clientes.length) {
     container.innerHTML = `<div class="detail-header"><button class="btn-icon" id="back-pf">${svgBack()}</button><h2>Nuevo pedido</h2></div>
@@ -1295,22 +1537,69 @@ function buildPedidoForm(preClienteId, container) {
         <select class="pf-prod" data-idx="${idx}">
           <option value="">Seleccionar...</option>
           ${productos.map(p=>`<option value="${p.id}" ${p.id===item.productoId?'selected':''}>${esc(p.nombre)}</option>`).join('')}
+          <option value="__new__">+ Crear producto...</option>
         </select>
         <input type="number" class="pf-qty item-qty" data-idx="${idx}" min="1" value="${item.cantidad}">
         <span class="item-subtotal">${item.productoId?$c((getProd(item.productoId)?.precio||0)*item.cantidad):'—'}</span>
         <button class="btn-icon danger pf-del" data-idx="${idx}" aria-label="Quitar" ${items.length===1?'disabled':''} style="${items.length===1?'opacity:0.3':''}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
-      </div>`).join('');
+      </div>
+      ${item._creatingNew ? `
+      <div class="new-prod-inline">
+        <input type="text" class="np-nombre" data-idx="${idx}" placeholder="Nombre del producto">
+        <input type="number" class="np-precio" data-idx="${idx}" placeholder="Precio" min="0" step="0.01">
+        <div class="np-actions">
+          <button class="btn btn-primary" data-np-ok="${idx}">✓ Crear</button>
+          <button class="btn btn-secondary" data-np-cancel="${idx}">✕</button>
+        </div>
+      </div>` : ''}`).join('');
 
     pfItems.querySelectorAll('.pf-prod').forEach(sel => {
-      sel.onchange = () => { items[+sel.dataset.idx].productoId = sel.value; renderItems(); calcTotal(); };
+      sel.onchange = () => {
+        const idx = +sel.dataset.idx;
+        if (sel.value === '__new__') {
+          items[idx]._creatingNew = true;
+          items[idx].productoId = '';
+          renderItems();
+          pfItems.querySelector(`.np-nombre[data-idx="${idx}"]`)?.focus();
+        } else {
+          items[idx].productoId = sel.value;
+          delete items[idx]._creatingNew;
+          renderItems(); calcTotal();
+        }
+      };
     });
     pfItems.querySelectorAll('.pf-qty').forEach(inp => {
       inp.oninput = () => { items[+inp.dataset.idx].cantidad = Math.max(1, parseInt(inp.value)||1); renderItems(); calcTotal(); };
     });
     pfItems.querySelectorAll('.pf-del').forEach(btn => {
       btn.onclick = () => { items.splice(+btn.dataset.idx, 1); renderItems(); calcTotal(); };
+    });
+    pfItems.querySelectorAll('[data-np-ok]').forEach(btn => {
+      btn.onclick = () => {
+        const idx = +btn.dataset.npOk;
+        const nombre = pfItems.querySelector(`.np-nombre[data-idx="${idx}"]`)?.value.trim();
+        const precio = parseFloat(pfItems.querySelector(`.np-precio[data-idx="${idx}"]`)?.value) || 0;
+        if (!nombre) { toast('Ingresá el nombre', 'error'); return; }
+        if (!precio)  { toast('Ingresá el precio', 'error'); return; }
+        const np = { id: uid(), nombre, precio, categoria: 'General' };
+        const arr = DB.productos; arr.push(np);
+        localStorage.setItem('nb_productos', JSON.stringify(arr));
+        productos = arr;
+        items[idx].productoId = np.id;
+        delete items[idx]._creatingNew;
+        renderItems(); calcTotal();
+        toast('Producto creado');
+      };
+    });
+    pfItems.querySelectorAll('[data-np-cancel]').forEach(btn => {
+      btn.onclick = () => {
+        const idx = +btn.dataset.npCancel;
+        delete items[idx]._creatingNew;
+        items[idx].productoId = '';
+        renderItems(); calcTotal();
+      };
     });
   }
 
@@ -1737,10 +2026,25 @@ function openFormProducto(existing = null) {
 document.getElementById('btn-new-producto').onclick = () => openFormProducto();
 
 // ═══════════════════════════════════════════════════════
+function renderAll() {
+  renderClientes();
+  renderPedidos();
+  renderGastos();
+  renderStats();
+}
+
+// ═══════════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════════
 
 DB.init();
+
+// Sync: restore dot state, then pull on load
+if (Sync.key) {
+  setSyncDot(Sync.last ? 'ok' : '');
+  Sync.pull().then(pulled => { if (pulled) renderAll(); });
+}
+
 renderClientes();
 buildGastoFilters();
 </script>
